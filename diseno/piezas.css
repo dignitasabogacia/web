@@ -215,3 +215,14 @@ footer a[aria-label="WhatsApp"]{order:3}
 /* Resenas sin barra: se recorren con el dedo o con las flechas */
 #main #resenas .res-g{scrollbar-width:none!important;-ms-overflow-style:none}
 #main #resenas .res-g::-webkit-scrollbar{display:none;height:0}
+
+/* Portada sin hueco arriba: el nombre empieza justo bajo el menu */
+#main #inicio.hero{min-height:0;align-items:flex-start;padding:7rem 0 3rem}
+/* En celular, el mismo boton flotante verde que en las demas paginas (sin la barra azul) */
+@media(max-width:767px){
+ #main #inicio.hero{padding:6rem 0 2rem}
+ .wa-float{display:flex!important}
+ .barra-cta{display:none!important}
+ body footer{padding-bottom:4rem}
+}
+@media(max-width:767px){body{padding-bottom:0!important}}
