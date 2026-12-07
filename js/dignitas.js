@@ -399,3 +399,21 @@ document.addEventListener('click', function (e) {
     });
   } catch (e) {}
 })();
+/* Celular: al llegar al pie se retiran el WhatsApp flotante y la barra inferior (el pie ya trae el boton) */
+(function () {
+  function iniciar() {
+    var fila = document.querySelector('footer a[aria-label="WhatsApp"]');
+    if (!fila || !('IntersectionObserver' in window)) return;
+    var s = document.createElement('style');
+    s.textContent = '@media(max-width:767px){' +
+      'footer a[aria-label="WhatsApp"].cedido{visibility:visible!important}' +
+      '.wa-float{transform:none!important;transition:opacity .25s,visibility .25s!important}' +
+      '.wa-en-pie .wa-float,.wa-en-pie .barra-cta{opacity:0!important;visibility:hidden!important;pointer-events:none!important}}';
+    document.head.appendChild(s);
+    new IntersectionObserver(function (es) {
+      document.documentElement.classList.toggle('wa-en-pie', es[es.length - 1].isIntersecting);
+    }, { rootMargin: '0px 0px 120px 0px' }).observe(fila);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
+  else iniciar();
+})();
