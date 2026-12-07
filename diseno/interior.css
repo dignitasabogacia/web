@@ -1,0 +1,38 @@
+/* Estilo comun de las paginas interiores. Solo diseno: no cambia textos ni enlaces. */
+:root{--noche:#030814;--marino:#0B1A2E;--marfil:#F6F3EC;--azul:#3EA6FF;--oro:#C9A24B;--oro-osc:#7A5C14}
+body{background:var(--noche)}
+
+/* Encabezado con foto en movimiento lento (la pagina ya usa ::after para el logo de fondo) */
+#main>section:first-of-type{position:relative;overflow:hidden;isolation:isolate;background:var(--noche)!important}
+#main>section:first-of-type::before{content:"";position:absolute;inset:0;z-index:-2;background:url(/portada-fachada.jpg) 50% 35%/cover;opacity:.3;filter:grayscale(1) sepia(1) hue-rotate(180deg) saturate(2.6);animation:respira 16s ease-in-out infinite alternate}
+@keyframes respira{from{scale:1}to{scale:1.12}}
+#main>section:first-of-type span.uppercase{color:var(--oro)!important;text-transform:none!important;letter-spacing:0!important}
+#main h1{font-family:"Cormorant Garamond",serif!important;font-weight:600;font-size:clamp(2.5rem,6vw,4.4rem)!important;line-height:1.05!important;color:#F6F0E6;text-wrap:balance;overflow-wrap:break-word}
+#main .accent-line{background:var(--oro)!important;height:1px}
+#main h2,#main h3{font-family:"Cormorant Garamond",serif!important;font-weight:600}
+#main h2{font-size:clamp(1.8rem,3.4vw,2.5rem)!important;line-height:1.12}
+#main h3{font-size:1.5rem;line-height:1.2}
+
+/* Botones */
+#main .cta-action,#main .cta-outline{border-radius:999px!important;text-transform:none!important;letter-spacing:0!important;justify-content:center;text-align:center;transition:background .25s,color .25s,transform .3s}
+#main .cta-action{background:var(--azul)!important;color:var(--noche)!important}
+#main .cta-action::before,#main .cta-action::after{display:none!important}
+#main .cta-action:hover,#main .cta-outline:hover{transform:translateY(-3px)}
+#main>section:first-of-type .cta-action:hover{background:#fff!important}
+
+/* Listas de enlaces y preguntas: se pintan al pasar el cursor */
+#main .space-y-2>a{display:block;padding:14px 12px;border-bottom:1px solid;font-weight:600;transition:background .25s,color .25s,padding .3s}
+#main .space-y-2>a:hover,#main .space-y-2>a:focus-visible{padding-left:22px;border-radius:10px}
+#main .faq-item summary{padding-inline:12px;border-radius:10px;transition:background .25s,color .25s}
+#main .faq-item .faq-a{padding-inline:12px}
+
+/* Pie y redes, igual que la portada */
+body footer{background:#02050E!important;border-top:1px solid rgba(201,162,75,.45)}
+footer a[aria-label="WhatsApp"],footer a[aria-label="Facebook"]{color:#fff!important;border-color:transparent!important}
+footer a[aria-label="WhatsApp"]{background:#22c55e!important;order:3}
+footer a[aria-label="Facebook"]{background:#1877F2!important}
+@media(min-width:768px){footer a[aria-label="WhatsApp"].cedido{visibility:hidden}.wa-float.encaja{box-shadow:none;transition:none}}
+@media(prefers-reduced-motion:reduce){#main>section:first-of-type::before{animation:none}}
+/* Muchas paginas son un solo bloque: la foto se limita a la franja del titulo y se funde */
+#main>section:first-of-type::before{bottom:auto;height:640px;opacity:.38;filter:grayscale(1) brightness(.55) sepia(1) hue-rotate(180deg) saturate(2.8);transform-origin:top;-webkit-mask:linear-gradient(#000 45%,transparent);mask:linear-gradient(#000 45%,transparent)}
+#main>section:first-of-type::after{opacity:.07}

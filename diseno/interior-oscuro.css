@@ -1,0 +1,11 @@
+/* Paginas de presencia (servicios, empresas, equipo, contacto...): noche, como la portada */
+#main>section:not(:first-of-type){background:#050B1A!important}
+#main>section:nth-of-type(2n+3){background:#030814!important}
+#main :is(.service-card,.value-card){background:#0B1A2E!important;border:1px solid #31487c!important;border-radius:20px;transition:border-color .3s,transform .3s}
+#main :is(.service-card,.value-card):hover{border-color:var(--oro)!important;transform:translateY(-3px)}
+#main>section:not(:first-of-type) .uppercase{color:#E3CB8F!important;text-transform:none!important;letter-spacing:0!important}
+#main .space-y-2>a,#main .faq-item{border-color:rgba(255,255,255,.16)!important}
+#main .space-y-2>a:hover,#main .space-y-2>a:focus-visible,#main .faq-item summary:hover{background:var(--azul)!important;color:var(--noche)!important}
+#main .faq-item summary:hover *{color:var(--noche)!important}
+#main .cta-outline{border-color:var(--oro)!important;color:#EBD49A!important}
+#main .cta-outline:hover,#main .cta-action:hover{background:#fff!important;color:var(--noche)!important}
