@@ -26,8 +26,11 @@
     var f=document.createElement('iframe');
     f.title='Publicaciones de Dígnitas Abogacía en Facebook';
     f.src='https://www.facebook.com/plugins/page.php?href='+encodeURIComponent('https://www.facebook.com/DignitasAbogacia')+'&tabs=timeline&width='+w+'&height='+(matchMedia('(max-width:767px)').matches?420:600)+'&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false';
-    f.loading='lazy'; f.setAttribute('allow','encrypted-media');
-    m.appendChild(f); fbBtn.hidden=true;
+    f.setAttribute('allow','encrypted-media');
+    m.appendChild(f);
+    /* Si el navegador bloquea Facebook, el boton pasa a abrir la pagina de Facebook directamente */
+    fbBtn.textContent='Abrir nuestra página de Facebook';
+    fbBtn.onclick=function(){window.open('https://www.facebook.com/DignitasAbogacia','_blank','noopener')};
   }
   function vigilar(){
     if(fbHecho||!('IntersectionObserver' in window))return;
