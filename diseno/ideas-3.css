@@ -1,0 +1,132 @@
+/* Ideas de diseño (vista previa). Solo capa visual: no cambia textos, direcciones ni datos. */
+
+/* 1. Palabra final del título en cursiva dorada con trazo que se dibuja */
+.acento{font-style:italic;color:#E3CB8F;position:relative;white-space:nowrap}
+#personas .acento{color:#7A5C14}
+.acento::after{content:"";position:absolute;left:-2%;right:-4%;bottom:-.12em;height:.32em;pointer-events:none;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 14 C 50 4, 120 4, 197 9 M40 16 C 90 11, 140 11, 180 13' fill='none' stroke='%23C9A24B' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.mo .acento::after{clip-path:inset(0 100% 0 0);transition:clip-path 1.1s cubic-bezier(.65,0,.35,1) .25s}
+.mo .acento.trazo::after{clip-path:inset(0 0 0 0)}
+
+/* 2. Lista numerada que se ilumina al bajar (Empresas y Elige tu situación) */
+#empresas .emp-l{counter-reset:it}
+#empresas .emp-it{counter-increment:it}
+#empresas .emp-it h3::before{content:"(" counter(it,decimal-leading-zero) ")";display:block;font-family:Montserrat,sans-serif;font-style:normal;font-size:.8rem;font-weight:600;letter-spacing:.12em;color:#C9A24B;margin-bottom:10px}
+.mo #empresas .emp-it{transition:opacity .5s ease}
+.mo #empresas .emp-l.ilumina .emp-it{opacity:.38}
+.mo #empresas .emp-l.ilumina .emp-it.activo{opacity:1}
+#personas .rd-cap{counter-reset:sit}
+#personas .rd-cap>div{counter-increment:sit}
+#main #personas .rd-cap h3::before{content:"(" counter(sit) ")";display:block;font-family:Montserrat,sans-serif;font-size:.8rem;font-weight:600;letter-spacing:.12em;margin-bottom:12px;opacity:.75}
+
+/* 3. Imagen fija mientras el texto avanza (Empresas, computadora) */
+@media(min-width:960px){
+ #empresas .emp-fija::before{content:"";display:block;aspect-ratio:4/3;margin-bottom:26px;border-radius:18px;
+  background:url("/fotos/fiscal-800.jpg") center/cover;box-shadow:0 24px 50px -30px rgba(0,0,0,.7)}
+ #empresas .emp-fija{top:110px}
+}
+
+/* 4. Etiqueta pequeña sobre el título y fondo de puntos suave */
+.eti,#main #personas .rd-eti{display:inline-flex!important;align-items:center;gap:8px;width:max-content;max-width:100%;
+ padding:6px 14px;border-radius:999px;font-size:.82rem!important;letter-spacing:.04em;
+ background:rgba(201,162,75,.12);border:1px solid rgba(201,162,75,.35)}
+.eti::before,#main #personas .rd-eti::before{content:"";width:7px;height:7px;transform:rotate(45deg);background:currentColor;flex:none}
+#main #personas .rd-eti{background:rgba(122,92,20,.08);border-color:rgba(122,92,20,.3)}
+.eq-cab .eti{margin-inline:auto}
+#main #personas{background-image:radial-gradient(rgba(11,26,46,.09) 1px,transparent 1.2px);background-size:22px 22px}
+
+@media (prefers-reduced-motion:reduce){.acento::after{clip-path:none!important}#empresas .emp-it{opacity:1!important}}
+
+/* ===== Todas las páginas interiores ===== */
+.num{display:block;font-family:Montserrat,sans-serif!important;font-style:normal!important;font-size:.78rem!important;font-weight:600;letter-spacing:.12em;line-height:1;margin-bottom:10px;color:#C9A24B!important}
+#main>section:not(:first-of-type) .num{color:inherit}
+.arm #main .acento{font-style:italic;color:#E3CB8F}
+.arm #main>section:not(:first-of-type) .acento{color:#E3CB8F!important}
+html:has(link[href*="interior-claro"]) #main>section:not(:first-of-type) .acento,
+html:has(link[href*="interior-claro"]) #main>section:not(:first-of-type) .num{color:#7A5C14!important}
+html:has(link[href*="interior-claro"]) #main>section:not(:first-of-type) .service-card:last-child .acento{color:#E3CB8F!important}
+/* Lista que se ilumina: la tarjeta que se lee queda clara, las demás tenues */
+.mo .ilum:not(.service-card){transition:filter .5s ease}
+.mo .ilum:not(.service-card):not(.activo){filter:opacity(.45)}
+html #main .ilum.service-card.visible:not(.activo){opacity:.55!important}
+html #main .service-card{overflow:visible!important}
+/* Etiqueta con rombo sobre el título principal */
+#main .eti-ideas{display:inline-flex!important;align-items:center;gap:8px;width:max-content;max-width:100%;padding:6px 14px;border-radius:999px;
+ font-size:.78rem!important;letter-spacing:.12em!important;color:#E3CB8F!important;background:rgba(201,162,75,.12);border:1px solid rgba(201,162,75,.35)}
+#main .eti-ideas::before{content:"";width:7px;height:7px;transform:rotate(45deg);background:currentColor;flex:none}
+/* Fondo de puntitos suave en las secciones */
+.arm #main>section:not(:first-of-type){background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.2px)!important;background-size:22px 22px!important}
+html:has(link[href*="interior-claro"]) #main>section:not(:first-of-type){background-image:radial-gradient(rgba(11,26,46,.09) 1px,transparent 1.2px)!important}
+@media (prefers-reduced-motion:reduce){.ilum{filter:none!important}html #main .ilum.service-card{opacity:1!important}}
+
+/* Cinta de servicios: el texto queda centrado en el botón; el rombo va afuera */
+html #main .cinto a{position:relative;justify-content:center;padding:12px 1.5rem;margin-right:2.8rem;line-height:1.2}
+html #main .cinto a::after{position:absolute;right:-1.75rem;top:50%;margin:-4.5px 0 0;width:9px;height:9px}
+#main #resenas .res .solo{font-style:italic;opacity:.75}
+#main #resenas .res:has(.solo){min-height:0}
+.cert-ver{color:#E3CB8F;border-bottom:1px solid currentColor;padding-bottom:2px;font-weight:600}
+.cert-ver::after{content:" ↗"}
+.cert-ver:hover{color:#fff}
+
+/* Constancias de la SEP en Equipo */
+.cedula-bloque{margin:22px 0 8px;padding:22px;border-radius:18px;background:linear-gradient(135deg,rgba(201,162,75,.20),rgba(154,122,46,.10));border:1px solid rgba(201,162,75,.5)}
+.cedula-et{font:600 .8rem Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#E3CB8F;margin-bottom:10px}
+.cedula-bloque ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}
+.cedula-bloque li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;padding-bottom:8px;border-bottom:1px solid rgba(227,203,143,.25);color:#fff;font-size:.95rem}
+.cedula-bloque li b{color:#E3CB8F;font-weight:700;letter-spacing:.03em}
+.btn-constancia{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;padding:20px 24px;border-radius:14px;background:linear-gradient(180deg,#E3CB8F,#C9A24B);color:#07111f!important;text-decoration:none;box-shadow:0 14px 34px -12px rgba(201,162,75,.75),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .25s,box-shadow .25s}
+.btn-constancia span{display:flex;flex-direction:column;text-align:left;line-height:1.25}
+.btn-constancia strong{font:700 1.15rem Montserrat,sans-serif}
+.btn-constancia small{font:500 .85rem Montserrat,sans-serif;opacity:.8}
+.btn-constancia:hover,.btn-constancia:focus-visible{transform:translateY(-2px);box-shadow:0 20px 40px -12px rgba(201,162,75,.95),inset 0 1px 0 rgba(255,255,255,.6)}
+@media(max-width:520px){.btn-constancia{padding:18px}.btn-constancia strong{font-size:1.02rem}}
+@media (prefers-reduced-motion:reduce){.btn-constancia{transition:none}.btn-constancia:hover{transform:none}}
+
+/* Botones de verificación del CONOCER */
+.btn-conocer{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;padding:12px 20px;border-radius:12px;background:linear-gradient(180deg,#E3CB8F,#C9A24B);color:#07111f!important;font:700 .95rem Montserrat,sans-serif;text-decoration:none;box-shadow:0 10px 26px -12px rgba(201,162,75,.8);transition:transform .25s,box-shadow .25s}
+.btn-conocer::after{content:"↗"}
+.btn-visor::after{content:"→"}
+.btn-conocer:hover,.btn-conocer:focus-visible{transform:translateY(-2px);box-shadow:0 16px 32px -12px rgba(201,162,75,.95)}
+.btn-conocer-grande{padding:18px 28px;font-size:1.1rem}
+@media (prefers-reduced-motion:reduce){.btn-conocer{transition:none}.btn-conocer:hover{transform:none}}
+
+/* Visor oscuro de documentos (constancias y certificados) */
+.visor{border:0;padding:0;background:transparent;max-width:min(94vw,820px);width:100%;max-height:94vh;color:#fff;overflow:visible}
+.visor::backdrop{background:rgba(3,8,20,.92);backdrop-filter:blur(6px)}
+.visor-caja{position:relative;margin:0 auto;padding:14px;border-radius:18px;background:#07111f;border:1px solid rgba(201,162,75,.45);box-shadow:0 30px 80px -30px #000}
+.visor img{display:block;width:100%;height:auto;max-height:calc(94vh - 120px);object-fit:contain;border-radius:10px;box-shadow:0 18px 60px -10px rgba(0,0,0,.7)}
+.visor-pie{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;color:#E3CB8F;font:600 .85rem Montserrat,sans-serif}
+.visor-x{appearance:none;border:1px solid rgba(201,162,75,.6);background:transparent;color:#E3CB8F;border-radius:999px;padding:8px 18px;font:600 .85rem Montserrat,sans-serif;cursor:pointer}
+.visor-x:hover,.visor-x:focus-visible{background:#C9A24B;color:#07111f}
+
+/* Guías: separación Personas / Empresas */
+html #main .grupo-guias{padding:2.2rem 0 .4rem;background:transparent}
+html #main .grupo-et{display:inline-flex;align-items:center;gap:.7rem;font-family:Montserrat,sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:#d4af6a}
+html #main .grupo-et::before{content:"";width:9px;height:9px;transform:rotate(45deg);background:currentColor}
+html #main .grupo-et::after{content:"";width:3.5rem;height:1px;background:currentColor;opacity:.6}
+html #main .grupo-tx{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.7rem;line-height:1.25;color:rgba(255,255,255,.85);margin-top:.5rem}
+html #main .grupo-empresas{border-top:1px solid rgba(212,175,106,.28);margin-top:2.5rem;padding-top:3rem}
+html #main .grupo-empresas .grupo-et{color:#7fb0ff}
+html #main .bloque-empresa,html #main #fiscal{box-shadow:inset 3px 0 0 rgba(127,176,255,.55)}
+html #main .btn-guias-empresas{display:flex;align-items:center;justify-content:center;gap:.8rem;width:100%;padding:1.1rem 1.5rem;border-radius:14px;background:linear-gradient(135deg,#1e4fd8,#2f6bff);color:#fff;font-family:Montserrat,sans-serif;font-weight:700;font-size:1.05rem;text-decoration:none;box-shadow:0 10px 30px -12px rgba(47,107,255,.7);transition:transform .35s ease,box-shadow .35s ease}
+html #main .btn-guias-empresas:hover{transform:translateY(-3px);box-shadow:0 16px 36px -12px rgba(47,107,255,.85)}
+html #main .btn-guias-empresas span{transition:transform .35s ease}
+html #main .btn-guias-empresas:hover span{transform:translateX(5px)}
+@media(prefers-reduced-motion:reduce){html #main .btn-guias-empresas,html #main .btn-guias-empresas span{transition:none}}
+html #main a.btn-guias-empresas{color:#fff!important;text-decoration:none!important;border-bottom:0}
+html #main .grupo-tx{color:#3a4358}
+html #main .grupo-et{color:#8a6a24}
+html #main .grupo-empresas .grupo-et{color:#1e4fd8}
+html #main .grupo-guias .max-w-4xl{text-align:center}
+html #main .grupo-et{font-size:.9rem}
+html #main .grupo-et::before{display:none}
+html #main .grupo-et::before,html #main .grupo-et::after{content:"";display:inline-block;width:2.6rem;height:1px;background:currentColor;transform:none;opacity:.55}
+html #main .grupo-tx{font-size:2rem}
+html body #main a.btn-guias-empresas,html body #main a.btn-guias-empresas *{color:#fff!important;-webkit-text-fill-color:#fff!important;text-decoration:none!important}
+.visor{margin:auto!important}
+.visor img{width:auto;max-width:100%;margin:0 auto}
+
+/* Botones recortados al hacer scroll: nada de transiciones sobre el alto, y las tarjetas nunca recortan */
+html #main .reveal:not(.tarjeta-brillo){transition-property:opacity,transform,box-shadow,border-color,background-color,color,letter-spacing!important}
+html #main .service-card,html #main .value-card{overflow:visible!important;height:auto;min-height:0;contain:none!important;will-change:auto}
+html #main .service-card :is(a,p).text-action-400{margin-bottom:0}
