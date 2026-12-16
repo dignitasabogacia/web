@@ -37,7 +37,7 @@
 .arm #main .datos p{color:rgba(255,255,255,.85);line-height:1.8}
 .arm #main .datos b{color:#fff}
 /* Transiciones al bajar, como en la portada */
-.arm.mo [data-arm]{opacity:calc(.8 + var(--p,1)*.2);translate:0 calc((1 - var(--p,1))*40px)}
+.arm.mo [data-arm]{opacity:1;translate:0 calc((1 - var(--p,1))*40px)}
 .arm.mo #main .reveal{opacity:1!important;filter:none!important}
 .arm.mo [data-palabras] .p{opacity:.55;transition:opacity .35s,transform .55s cubic-bezier(.22,1,.36,1);display:inline-block;transform:translateY(.18em)}
 .arm.mo [data-arm] [data-palabras] .p{opacity:.9}
