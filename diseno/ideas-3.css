@@ -46,9 +46,10 @@ html:has(link[href*="interior-claro"]) #main>section:not(:first-of-type) .acento
 html:has(link[href*="interior-claro"]) #main>section:not(:first-of-type) .num{color:#7A5C14!important}
 html:has(link[href*="interior-claro"]) #main>section:not(:first-of-type) .service-card:last-child .acento{color:#E3CB8F!important}
 /* Lista que se ilumina: la tarjeta que se lee queda clara, las demás tenues */
-.mo .ilum:not(.service-card){transition:filter .5s ease}
-.mo .ilum:not(.service-card):not(.activo){filter:opacity(.45)}
-html #main .ilum.service-card.visible:not(.activo){opacity:.55!important}
+/* Sin atenuar al bajar: todo con color normal; la luz es solo al pasar el cursor o tocar */
+.ilum,.ilum:not(.activo),html #main .ilum.service-card,html #main .ilum.service-card.visible:not(.activo){filter:none!important;opacity:1!important}
+.ilum{transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease!important}
+.ilum:hover,.ilum:focus-within{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(201,162,75,.55);border-color:rgba(201,162,75,.7)}
 html #main .service-card{overflow:visible!important}
 /* Etiqueta con rombo sobre el título principal */
 #main .eti-ideas{display:inline-flex!important;align-items:center;gap:8px;width:max-content;max-width:100%;padding:6px 14px;border-radius:999px;
@@ -130,3 +131,15 @@ html body #main a.btn-guias-empresas,html body #main a.btn-guias-empresas *{colo
 html #main .reveal:not(.tarjeta-brillo){transition-property:opacity,transform,box-shadow,border-color,background-color,color,letter-spacing!important}
 html #main .service-card,html #main .value-card{overflow:visible!important;height:auto;min-height:0;contain:none!important;will-change:auto}
 html #main .service-card :is(a,p).text-action-400{margin-bottom:0}
+
+/* Visor a pantalla completa con zoom */
+dialog.visor{position:fixed;inset:0;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;margin:0!important;padding:0;border:0;background:#050c18;color:#fff;overflow:hidden;display:none;flex-direction:column}
+dialog.visor[open]{display:flex}
+.visor-barra{flex:none;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 14px;background:#07111f;border-bottom:1px solid rgba(201,162,75,.4)}
+.visor-cap{color:#E3CB8F;font:600 .85rem Montserrat,sans-serif}
+.visor-bt{display:flex;flex-wrap:wrap;gap:6px}
+.visor-bt .visor-x{padding:8px 14px;min-width:44px;font-size:1rem}
+.visor-esc{flex:1;min-height:0;overflow:auto;display:flex;padding:8px;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
+.visor-esc img{max-height:none!important;display:block;margin:auto;flex:none;max-width:none;height:auto;border-radius:6px;box-shadow:0 18px 60px -10px #000;cursor:zoom-in;user-select:none;-webkit-user-drag:none}
+.visor-esc.zoom img{cursor:grab}
+.visor-ayuda{flex:none;margin:0;padding:6px 14px;text-align:center;font-size:.75rem;color:#9fb3cc}
